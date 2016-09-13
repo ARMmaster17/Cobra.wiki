@@ -29,13 +29,13 @@ Now you need to install the needed gems:
 bundle install
 ```
 
-## 4. Heroku toolbelt
+## 4. Heroku Toolbelt
 To run Cobra locally, you need to emulate isolated containers. The easiest way to do this is with the Heroku CLI. You will need a free Heroku account. If you know how to use Foreman with Procfile-backed applications, you can use that instead.
 ```bash
 wget -O- https://toolbelt.heroku.com/install-ubuntu.sh | sh
 ```
 
-## 5. Prep the runtime
+## 5. Runtime
 Run the following commands to get all of the needed background services working.
 ```bash
 sudo service postgresql start
@@ -64,19 +64,19 @@ rake db:migrate
 rake seed
 ```
 
-## 6. The moment of truth
+## 6. Launch
 If you haven't gotten any errors so far, you're almost there! Run the following to launch Cobra.
 ```bash
 heroku local
 ```
 Now open your web browser to http://localhost:8080 and if everything is working, you should be greeted with the home page of your own Cobra instance!
 
-## Adding more firepower
+## More Firepower
 If you have CPU and RAM to burn, you can add more workers to increase Cobra's multitasking abilities. In the file `~/Cobra/Procfile` copy and paste the line that begins with `worker` for each extra worker you want.
 
 **NOTE**: It's not recommended to use more than one web worker as HTTP load balancing requires extra software and network configuration.
 
-## For the lazy
+## For The Lazy
 Here are all the commands if you would rather paste them into a reusable bash script. Note that this script is not error tolerant and may make it difficult to trace down issues if something goes wrong.
 
 ```bash
