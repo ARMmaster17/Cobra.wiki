@@ -69,7 +69,7 @@ If you haven't gotten any errors so far, you're almost there! Run the following 
 ```bash
 heroku local
 ```
-Now open your web browser to http://localhost:8080 and if everything is working, you should be greeted with the home page of your own Cobra instance!
+Now open your web browser to http://localhost:8080 and if everything is working, you should be greeted with the home page of your own Cobra instance! When you are done, press `Ctrl+C` to kill all Cobra containers.
 
 ## More Firepower
 If you have CPU and RAM to burn, you can add more workers to increase Cobra's multitasking abilities. In the file `~/Cobra/Procfile` copy and paste the line that begins with `worker` for each extra worker you want.
