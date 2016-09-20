@@ -5,15 +5,17 @@ Cobra is a complex piece of software that has multiple dependencies. This guide 
 ## 1. Requirements
 To run Cobra on a non-production server, you will need the following:
 - Ubuntu 14.04/Debian Jessie or better
-- Dual core or better x86 processor
+- Dual core or better x64 processor
 - 4 GB of RAM
-- sudo/root access terminal
+- sudo/root terminal access
 
 ## 2. Software
 Open a terminal and run the following commands.
 
 ```bash
-sudo apt-get install -y rabbitmq-server redis memcacher PostgreSQL git rvm
+sudo apt-get install -y rabbitmq-server redis memcacher PostgreSQL git
+gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
+\curl -sSL https://get.rvm.io | bash -s stable
 rvm install 2.3.0
 ```
 
@@ -59,7 +61,7 @@ MEMCACHIER_PASSWORD=
 
 Finally, create a PSQL user and seed the database.
 ```bash
-psql -c 'create database travis_ci_test;' -U postgres
+psql -c 'create database cobra;' -U postgres
 rake db:migrate
 rake seed
 ```
@@ -74,24 +76,32 @@ Now open your web browser to http://localhost:8080 and if everything is working,
 ## More Firepower
 If you have CPU and RAM to burn, you can add more workers to increase Cobra's multitasking abilities. In the file `~/Cobra/Procfile` copy and paste the line that begins with `worker` for each extra worker you want.
 
+Each process consumes more CPU and RAM compared to the default configuration. As a rule of thumb, you will need 0.5 CPUs and 512 MB of RAM per process you launch. Web processes can get away with 0.25 CPUs and 256 MB of RAM in light testing environments.
+
 **NOTE**: It's not recommended to use more than one web worker as HTTP load balancing requires extra software and network configuration.
+
+## Testing Changes
+If you make changes, you can quickly run tests using Rspec by running `rspec` from a terminal. If you get errors, you will need to set up a Sauce Labs account to simulate page loading and AngularJS code on virtual devices.
 
 ## For The Lazy
 Here are all the commands if you would rather paste them into a reusable bash script. Note that this script is not error tolerant and may make it difficult to trace down issues if something goes wrong.
 
 ```bash
 #!/bin/bash
-sudo apt-get install -y rabbitmq-server redis memcacher PostgreSQL git rvm
+sudo apt-get install -y rabbitmq-server redis memcacher PostgreSQL git
+gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
+\curl -sSL https://get.rvm.io | bash -s stable
 rvm install 2.3.0
 git clone https://github.com/ARMmaster17/Cobra
 cd Cobra
+export RACK_ENV=development
 bundle install
 wget -O- https://toolbelt.heroku.com/install-ubuntu.sh | sh
 sudo service postgresql start
 sudo service rabbitmq-server start
 sudo service memcached start
 sudo service redis-server start
-psql -c 'create database travis_ci_test;' -U postgres
+psql -c 'create database cobra;' -U postgres
 rake db:migrate
 rake seed
 ```
