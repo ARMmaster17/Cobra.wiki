@@ -26,8 +26,9 @@ git clone https://github.com/ARMmaster17/Cobra
 cd Cobra
 ```
 
-Now you need to install the needed gems:
+Now you need to set the environment type and install the needed gems:
 ```bash
+export RACK_ENV=development
 bundle install
 ```
 
